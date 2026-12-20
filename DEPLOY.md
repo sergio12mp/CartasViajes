@@ -48,6 +48,8 @@ Usa un secreto distinto en producción. `AUTH_URL` es opcional; si lo configuras
 
 La actualización de sugerencias añade `CardSuggestion.rarity` como campo opcional para conservar las propuestas antiguas. Antes de publicar este código, ejecuta `npx prisma db push` contra la base correspondiente al despliegue. Las propuestas nuevas exigen rareza; las anteriores muestran «Sin rareza propuesta». No se necesita volver a ejecutar el seed.
 
+Para unificar las categorías `reto` y `retos` en otra base, ejecuta `node --env-file-if-exists=.env --import tsx scripts/merge-challenge-category.ts` con las variables de esa base. Solo renombra la categoría a `reto` (visible como «Retos»), conservando cartas, sugerencias y cantidades de reparto. Si un viaje tiene reglas para ambas categorías, la operación se cancela sin cambios para revisar ese reparto. Puede repetirse y no requiere ejecutar el seed.
+
 1. Publica los commits cuando estén revisados. Importa `sergio12mp/CartasViajes` en [Vercel](https://vercel.com/new).
 2. Framework: **Next.js**. **Root Directory: raíz del repositorio (`./`)**. Node.js: **24.x**.
 3. Build command: `npm run build`. Install command: `npm ci`.

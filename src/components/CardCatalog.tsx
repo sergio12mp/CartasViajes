@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getCategoryPresentation } from "@/lib/card-categories";
 import { CardTile } from "@/components/CardTile";
 import { rarityLabels } from "@/lib/game/rarity";
 import type { PublicCard } from "@/lib/public-cards";
@@ -36,7 +37,7 @@ export function CardCatalog({ cards }: { cards: PublicCard[] }) {
     <section aria-label="Filtrar la colección" className="panel space-y-4">
       <label className="block space-y-2"><span>Buscar cartas</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Nombre, descripción o pack…" aria-controls="catalog-results" /></label>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <label className="min-w-0 space-y-2"><span>Categoría</span><select value={category} onChange={event => setCategory(event.target.value)} aria-controls="catalog-results"><option value="">Todas</option>{categories.map(value => <option key={value} value={value}>{value}</option>)}</select></label>
+        <label className="min-w-0 space-y-2"><span>Categoría</span><select value={category} onChange={event => setCategory(event.target.value)} aria-controls="catalog-results"><option value="">Todas</option>{categories.map(value => <option key={value} value={value}>{getCategoryPresentation(value).label}</option>)}</select></label>
         <label className="min-w-0 space-y-2"><span>Rareza</span><select value={rarity} onChange={event => setRarity(event.target.value)} aria-controls="catalog-results"><option value="">Todas</option>{Object.entries(rarityLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
         <label className="min-w-0 space-y-2"><span>Tipo</span><select value={kind} onChange={event => setKind(event.target.value)} aria-controls="catalog-results"><option value="">Todos</option><option value="ATTACK">Ataque</option><option value="REACTION">Reacción</option></select></label>
         <label className="min-w-0 space-y-2"><span>Pack</span><select value={pack} onChange={event => setPack(event.target.value)} aria-controls="catalog-results"><option value="">Todos</option>{packs.map(item => <option key={item.id} value={item.id}>{item.emoji} {item.name}</option>)}</select></label>

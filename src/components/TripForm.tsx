@@ -1,4 +1,5 @@
 "use client";
+import { getCategoryPresentation } from "@/lib/card-categories";
 import { useActionState, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { CardPack } from "@prisma/client";
@@ -97,7 +98,7 @@ export function TripForm({ cards, packs, unlockedPackIds, stripeEnabled, action,
       </>}
       {mode === "manual" && <>
         <div className="flex flex-wrap gap-2">{packs.filter(p => !packLocked(p)).map(p => { const ids = packCards(p.id).map(c => c.id); const all = ids.length > 0 && ids.every(id => selected.includes(id)); return <button type="button" key={p.id} className="btn-secondary text-xs" onClick={() => toggle(ids, !all)}>{all ? "− Quitar" : "+ Añadir"} {p.emoji} {p.name}</button>; })}</div>
-        {categories.map(category => { const group = cards.filter(c => c.category === category); const free = group.filter(c => !isLocked(c)); return <fieldset key={category} className="space-y-3"><legend className="mb-2 font-bold capitalize">{category}</legend>
+        {categories.map(category => { const group = cards.filter(c => c.category === category); const free = group.filter(c => !isLocked(c)); return <fieldset key={category} className="space-y-3"><legend className="mb-2 font-bold capitalize">{getCategoryPresentation(category).label}</legend>
           {free.length > 0 && <label className="flex items-center gap-2"><input type="checkbox" checked={free.every(c => selected.includes(c.id))} onChange={e => toggle(free.map(c => c.id), e.target.checked)} />Seleccionar toda la categoría</label>}
           {group.map(cardRow)}
         </fieldset>; })}

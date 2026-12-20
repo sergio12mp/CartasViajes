@@ -1,10 +1,11 @@
+import { getCategoryPresentation } from "@/lib/card-categories";
 import type { CardType } from "@prisma/client";
 import { CardTile } from "./CardTile";
 import { rarityOrder, rarityPluralLabels } from "@/lib/game/rarity";
 type Trip = { legendariesPerPlayer: number; raresPerPlayer: number; commonsPerPlayer: number; dealByCategory: boolean; dealRules: { category: string; cardsPerPlayer: number }[] };
 export function dealSummary(trip: Trip) {
   const parts = [`${trip.legendariesPerPlayer} ${trip.legendariesPerPlayer === 1 ? "legendaria" : "legendarias"}`];
-  if (trip.dealByCategory) parts.push(...trip.dealRules.map(rule => `${rule.cardsPerPlayer} de ${rule.category}`));
+  if (trip.dealByCategory) parts.push(...trip.dealRules.map(rule => `${rule.cardsPerPlayer} de ${getCategoryPresentation(rule.category).label.toLocaleLowerCase("es")}`));
   else parts.push(`${trip.raresPerPlayer} ${trip.raresPerPlayer === 1 ? "rara" : "raras"}`, `${trip.commonsPerPlayer} ${trip.commonsPerPlayer === 1 ? "común" : "comunes"}`);
   const total = trip.legendariesPerPlayer + (trip.dealByCategory ? trip.dealRules.reduce((sum, r) => sum + r.cardsPerPlayer, 0) : trip.raresPerPlayer + trip.commonsPerPlayer);
   return { total, parts };

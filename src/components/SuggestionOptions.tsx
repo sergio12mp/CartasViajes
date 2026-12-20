@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { getCategoryPresentation } from "@/lib/card-categories";
+import { getCategoryPresentation, normalizeCardCategory } from "@/lib/card-categories";
 import { rarityBadgeClass, rarityClass, rarityLabels, type RarityKey } from "@/lib/game/rarity";
 
 const rarities: { value: RarityKey; description: string }[] = [
@@ -13,7 +13,7 @@ const rarities: { value: RarityKey; description: string }[] = [
 export function SuggestionOptions({ categories }: { categories: string[] }) {
   const root = useRef<HTMLDivElement>(null);
   const [custom, setCustom] = useState(false);
-  const options = [...new Set(categories)].map(value => ({ value, ...getCategoryPresentation(value) }))
+  const options = [...new Set(categories.map(normalizeCardCategory))].map(value => ({ value, ...getCategoryPresentation(value) }))
     .sort((a, b) => a.label.localeCompare(b.label, "es"));
 
   useEffect(() => {

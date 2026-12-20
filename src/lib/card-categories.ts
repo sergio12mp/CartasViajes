@@ -18,14 +18,18 @@ const categoryPresentation: Record<string, { label: string; emoji: string }> = {
   paradas: { label: "Paradas", emoji: "📍" },
   picante: { label: "Picante", emoji: "🌶️" },
   recuerdos: { label: "Recuerdos", emoji: "📸" },
-  reto: { label: "Reto", emoji: "🎯" },
-  retos: { label: "Retos", emoji: "🎯" },
+  reto: { label: "Retos", emoji: "🎯" },
   roles: { label: "Roles", emoji: "🎭" },
   romantico: { label: "Romántico", emoji: "❤️" },
   social: { label: "Social", emoji: "👋" },
 };
 
-export function getCategoryPresentation(category: string) {
+export function normalizeCardCategory(category: string) {
+  return /^(reto|retos)$/i.test(category.trim()) ? "reto" : category;
+}
+
+export function getCategoryPresentation(value: string) {
+  const category = normalizeCardCategory(value);
   const known = Object.hasOwn(categoryPresentation, category) ? categoryPresentation[category] : undefined;
   const words = category.replace(/[-_]+/g, " ");
   return known ?? { label: words.charAt(0).toLocaleUpperCase("es") + words.slice(1), emoji: "🃏" };
